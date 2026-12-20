@@ -2,7 +2,7 @@
 
 Автономная программа для сверки библиотечного реестра со списком Минюста РФ, приёма книг и печати бирок. Текущая версия **1.3.1**.
 
-[Скачать для Windows x64](https://github.com/Bombibi852/new-proverka-knig/releases/latest/download/Sverka-Windows-x64.zip) · [Скачать HTML](https://github.com/Bombibi852/new-proverka-knig/releases/latest/download/Sverka.html) · [Инструкция PDF](docs/guide.pdf)
+[Скачать для Windows x64](https://github.com/Bombibi852/new-proverka-knig/raw/refs/heads/main/dist/Sverka-Windows-x64.zip) · [Скачать HTML](https://github.com/Bombibi852/new-proverka-knig/raw/refs/heads/main/dist/Sverka.html) · [Инструкция PDF](docs/guide.pdf)
 
 ## Запуск
 

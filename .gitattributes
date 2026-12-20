@@ -5,3 +5,5 @@
 src/xlsx.js -text
 src/ff.js -text
 src/jspdf.js -text
+
+dist/* binary

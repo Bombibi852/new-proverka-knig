@@ -17,3 +17,6 @@ __pycache__/
 *.exe
 *.zip
 .DS_Store
+
+!dist/Sverka.exe
+!dist/Sverka-Windows-x64.zip

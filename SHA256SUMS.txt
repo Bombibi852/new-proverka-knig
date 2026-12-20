@@ -1,0 +1,4 @@
+dcaba408dabfe18f84c6a76a4768699965734d70a9e79ead4553962b4546186b  dist/Sverka-Windows-x64.zip
+c78c7716cdef910eb7693eeec120a4367836f8df1a4e0a6cc384fb1819b2ac6c  dist/Sverka.html
+7bebbcfe2a94d7d2b55de009aae03af9e94ced9e154a2c49119d01f40d94b46b  dist/Sverka.exe
+eb6e5d2bb3e168346a430edb06609ccb610aa8e3cbcf6c6abe03b1a0c839a4f6  docs/guide.pdf
