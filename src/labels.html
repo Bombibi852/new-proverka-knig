@@ -1,0 +1,34 @@
+<style>
+[hidden]{display:none!important}nav{display:flex;gap:6px;margin-bottom:18px}nav button:not(.active),button.light{color:#145349;background:#e2efed}nav button:not(.active):hover,button.light:hover{background:#c7e4df;color:#173f48}
+body.printing #ministry,body.printing #wideOption,body.printing #review,body.printing #intro,body:not(.printing) #labels{display:none}
+#labels input:not([type=checkbox]),dialog input{padding:9px;border:1px solid #bacbd2;border-radius:6px}#labels input[type=number]{width:95px}#labels input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+#labels h2{margin-bottom:12px}#labels p{margin-bottom:9px}.warn{color:#823d16;white-space:pre-line;overflow-wrap:anywhere}.rows{max-height:300px;overflow:auto}.rows label,.rows div{display:block;border-bottom:1px solid #dae5e8;padding:5px;overflow-wrap:anywhere}.rows button{padding:4px 10px;margin-right:8px;font-size:14px}
+#proof{background:#dfe7e9;padding:20px;border-radius:12px;overflow:auto}.paper{display:grid;grid-template-columns:repeat(4,45mm);background:white;padding:13.5mm 15mm;width:210mm;margin:15px auto;box-shadow:0 4px 20px #15304420}
+.paper button,.paper .blank{color:black;width:45mm;height:45mm;display:flex;flex-direction:column;justify-content:center;align-items:center;background:white;border-radius:0;padding:0;font-family:Arial,sans-serif;white-space:pre}.paper button:hover{background:#dcf4ee}.paper button span{display:block;flex-shrink:0;width:41mm}.lined button{outline:1px solid #454545}
+dialog{border:none;max-width:min(92%,560px);border-radius:14px;padding:24px;color:#183145}dialog::backdrop{background:#132f4a70}dialog label,dialog input{display:block;width:100%}
+#labels section{margin:0 0 15px}#counts{font-size:17px;color:#00665e}#manualRows label{cursor:pointer}#labels .bar{gap:8px}
+</style>
+<div id="labels">
+<section><h2>Какие книги печатать?</h2>
+<div class="bar"><select id="mode" aria-label="Выбор книг">
+<option value="range">Диапазон номеров реестра</option><option value="numbers">Произвольные номера</option><option value="manual">Выбрать вручную</option><option value="all">Все книги</option></select>
+<div id="range"><label>С <input id="fromN" type="number" min="0" value="1"></label><label>по <input id="toN" type="number" min="0" value="24"></label></div>
+<input id="numbers" style="width:min(100%,460px)" hidden placeholder="Например, 15, 28, 200–215, 307" aria-label="Номера книг">
+</div>
+<div id="manual" hidden><div class="bar"><input type="search" style="flex:1" id="findBook" placeholder="Номер, автор или название"><button class="light" id="take">Выбрать найденные</button><button class="light" id="clearPick">Снять все</button></div><small id="found"></small><div class="rows" id="manualRows"></div><button class="light" id="moreBooks">Показать ещё</button></div>
+<small>Номера берутся из столбца «Номер». Бирки идут в порядке строк Excel. Повторные запросы одного номера объединяются.</small>
+<div id="missing" class="warn"></div><div id="duplicates" hidden><p class="warn">Номера повторяются. Отметьте нужные строки или оставьте все варианты номера пустыми, чтобы пропустить его.</p><button id="takeDups" class="light">Выбрать все показанные строки</button><div class="rows" id="dups"></div></div>
+</section>
+<section><h2>Что будет на бирке</h2><div id="fields"></div><div hidden id="personal" class="warn" role="status"></div>
+<label><input id="rule" type="checkbox" checked> Линия под номером</label>
+<label><input id="border" type="checkbox" checked> Границы для разрезания</label><br>
+<label>Копий на книгу <input type="number" min="1" max="999" id="copies" value="1"></label>
+<label>Первая позиция <select id="pos"></select></label>
+<small>От 1 до 24, слева направо, затем сверху вниз</small></section>
+<section><div class="bar"><strong id="counts"></strong><small>А4 · 4 × 6 · 45 × 45 мм</small></div>
+<div id="issues" class="warn"></div><div class="rows" id="fixes"></div>
+<p id="labelInfo"></p><div class="bar"><button id="preview" class="light">Предварительный просмотр</button><div><button id="word">Скачать Word</button> <button id="pdf">Скачать PDF</button></div></div>
+<small>Печать на А4 в масштабе 100 %. Проверьте первый лист линейкой. Чтобы отредактировать бирку, нажмите на неё в просмотре. Правки сбрасываются при смене файла, листа, настроек столбцов или закрытии окна.</small></section>
+<div id="proof" hidden><div class="bar"><button id="prev">Назад</button><label>Страница <input id="pageNo" type="number" min="1" value="1"> <span id="of"></span></label><button id="forward">Далее</button></div><p>Нажмите на бирку, чтобы изменить текст всех её копий. Исходный Excel останется прежним.</p><div id="paper" class="paper"></div></div>
+<dialog id="edit"><form id="editForm"><h2 id="editTitle"></h2><div id="editFields"></div><div class="bar"><button>Применить</button><button type="button" class="light" id="undoEdit">Как в Excel</button><button type="button" class="light" id="cancelEdit">Отмена</button></div></form></dialog>
+</div>

@@ -1,0 +1,42 @@
+<style>
+nav{flex-wrap:wrap}body.receiving #review,body.receiving #settingsWrap,body.receiving #intro,body.receiving #labels,body:not(.receiving) #intake{display:none}
+#intake input:not([type=checkbox]),#intake select,#intake textarea{width:100%;display:block;background:white;padding:8px 10px;border:1px solid #aebfc7;border-radius:6px;font:inherit;color:#163348}
+#intake input:focus,#intake select:focus{outline:2px solid #008b78}
+#intake label{font-size:15px;font-weight:600;margin:0;display:block}
+#intake .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin:12px 0}
+#intake section{margin:0 0 16px}#intake small{display:block;margin:8px 0}
+#intake button{padding:9px 15px;font-size:15px}
+#intake .badge{color:#175948;background:#dff3ed;padding:12px 16px;margin:8px 0 14px;border-radius:8px}
+#intake .decision{background:#fff3d9;padding:12px;border-radius:8px;margin:6px 0}
+#intake article{padding:16px}#intake article.ok{border-color:#17806d}#intake article.blocked{border-color:#bc513e}
+#intake article h2{font-size:17px}#intake .tight{margin:8px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#intake .danger{color:#922d17;background:#ffeae5}
+#intake .tight input,#intake .tight select{flex:1;min-width:140px}
+#intake details{white-space:normal}#intake summary{overflow-wrap:anywhere}#intake .rows{max-height:155px}
+#intake #batchHead{position:sticky;top:0;background:white;padding:10px 0;z-index:1}
+</style>
+<div id="intake">
+<div id="intakeInfo" class="badge" role="status"></div>
+<div id="intakeDone" hidden><section><h2>Обновлённый реестр подготовлен</h2><p id="addedSummary"></p>
+<div class="tight"><button id="redownload">Скачать копию ещё раз</button><button id="newLabels">Подготовить бирки</button><button id="nextBatch" class="light">Следующая партия</button></div>
+<small>Проверьте скачанный XLSX. В этом окне новые строки уже учтены. При следующем запуске выберите последнюю сохранённую копию.</small></section></div>
+<section id="entryArea"><div class="bar"><h2 id="entryTitle">Карточка новой книги</h2><small>Столбцы A–J · лист «КНИГИ»</small></div>
+<form id="entry" autocomplete="off">
+<label for="inReg">A · Номер в реестре</label>
+<div class="tight"><input id="inReg" inputmode="numeric" maxlength="15" placeholder="Автоматически" aria-describedby="numberNote"><button class="light" id="autoNum" type="button">Автоматически</button><select aria-label="Свободный номер" id="gapNum"></select></div>
+<small id="numberNote"></small>
+<div class="pair"><label>B · Дополнительный номер<input id="inExtra" maxlength="100"></label><label>C · Название *<input required id="inTitle" list="hintTitle" maxlength="1500"><datalist id="hintTitle"></datalist></label></div>
+<div id="similarBooks" class="rows"></div>
+<div class="pair"><label>D · Автор<input id="inAuthor" list="hintAuthor" maxlength="500"><datalist id="hintAuthor"></datalist></label><label>E · Издательство<input id="inPub" list="hintPub" maxlength="500"><datalist id="hintPub"></datalist></label></div>
+<div class="pair"><label>F · Страниц<input type="number" min="1" max="999999" id="inPages"></label><label>G · Жанр<input id="inGenre" list="hintGenre" maxlength="200"><datalist id="hintGenre"></datalist></label><label>H · Год издания<input type="number" min="1" id="inYear"></label></div>
+<div class="pair"><label>I · ФИО осуждённого<input id="inRecipient" maxlength="250"></label><label>J · Дата получения<input type="date" min="1900-01-01" id="inDate"></label></div>
+<label><input type="checkbox" id="retain"> Оставить ФИО и дату для следующей книги в этой партии</label>
+<small>Заполните название. Автор, год и издательство помогают отличить одноимённые издания. Сведения о получателях не включаются в отчёт сверки.</small>
+<p class="warn" id="entryError" role="alert"></p>
+<div class="tight"><button id="addEntry">Добавить в партию</button><button id="emptyEntry" type="button" class="light">Очистить форму</button></div></form></section>
+<section id="batchPanel">
+<div id="batchHead"><h2 id="batchStats">Новые книги</h2>
+<div class="tight"><button id="checkBatch">Проверить новые книги</button><button class="light" id="batchReport">Отчёт проверки</button><button id="registerBatch">Внести в реестр</button></div>
+<div id="batchMsg" role="status" class="warn"></div></div>
+<small>Проверка использует выбранный список Минюста. При изменении карточки нужна повторная сверка. Изменения остаются в этом окне до выгрузки реестра. Не закрывайте его во время работы.</small>
+<div id="pending"></div></section></div>

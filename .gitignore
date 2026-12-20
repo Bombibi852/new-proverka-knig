@@ -1,0 +1,19 @@
+# Локальные документы и персональные данные
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.docx
+*.pdf
+!docs/guide.pdf
+attachments/
+outputs/
+*.log
+__pycache__/
+# Результаты сборки
+/Sverka-*.html
+/windows/index.html
+*.syso
+*.exe
+*.zip
+.DS_Store
